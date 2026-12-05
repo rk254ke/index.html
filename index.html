@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070b">
+<title>RK 254 KE | TIKTOK LIVE BROADCAST</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+html,body{
+ margin:0;
+ padding:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+}
+
+body{
+ background:#05070b;
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
+}
+
+.screen{
+ width:100%;
+ height:100%;
+ min-height:100vh;
+ position:relative;
+ padding:5vh 5vw;
+ background:
+ radial-gradient(ellipse at 70% 30%,#18202c 0%,transparent 55%),
+ linear-gradient(145deg,#05070b,#101722,#05070b);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+
+/* HEADER */
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ border-bottom:2px solid #ffffff20;
+ padding-bottom:25px;
+}
+
+.brand{
+ font-size:clamp(24px,5vw,48px);
+ font-weight:900;
+ letter-spacing:3px;
+ color:#ffbd35;
+ white-space:nowrap;
+}
+
+.brand span{
+ color:white;
+}
+
+/* LIVE BADGE */
+
+.live{
+ color:white;
+ background:#e50920;
+ padding:12px 20px;
+ font-size:clamp(14px,2.5vw,23px);
+ font-weight:bold;
+ letter-spacing:2px;
+ white-space:nowrap;
+ animation:pulse 1.5s infinite;
+}
+
+.live.offline{
+ background:#555b65;
+ animation:none;
+}
+
+@keyframes pulse{
+ 50%{opacity:.65}
+}
+
+/* CLOCK */
+
+.clock{
+ text-align:right;
+ font-size:clamp(18px,3vw,29px);
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.clock small{
+ display:block;
+ color:#ffbd35;
+ margin-top:6px;
+ font-size:clamp(10px,1.8vw,17px);
+}
+
+/* MAIN BROADCAST */
+
+.center{
+ text-align:center;
+ margin:auto 0;
+ width:100%;
+ padding:35px 0;
+}
+
+.channel{
+ color:#ffbd35;
+ letter-spacing:clamp(3px,.8vw,8px);
+ font-size:clamp(13px,2.2vw,23px);
+ font-weight:bold;
+}
+
+.center h1{
+ font-size:clamp(55px,11vw,125px);
+ margin:35px 0;
+ font-weight:900;
+ letter-spacing:3px;
+ line-height:1.1;
+}
+
+.center h1 span{
+ color:#ffbd35;
+}
+
+.subtitle{
+ color:#b6beca;
+ letter-spacing:clamp(2px,.5vw,5px);
+ font-size:clamp(13px,2.3vw,24px);
+ line-height:1.6;
+}
+
+/* STATUS */
+
+.status{
+ margin-top:45px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:13px;
+ border:2px solid #ffffff30;
+ padding:16px 25px;
+ color:#fff;
+ font-size:clamp(13px,2vw,21px);
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.dot{
+ width:12px;
+ height:12px;
+ background:#888;
+ border-radius:50%;
+ flex-shrink:0;
+}
+
+.status.online .dot{
+ background:#16d46b;
+ box-shadow:0 0 15px #16d46b;
+}
+
+.status.offline .dot{
+ background:#888;
+}
+
+/* FOOTER */
+
+.bottom{
+ border-top:2px solid #ffffff25;
+ padding-top:30px;
+}
+
+.info{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:25px;
+ margin-bottom:30px;
+}
+
+.info strong{
+ color:#ffbd35;
+ font-size:clamp(14px,2.5vw,23px);
+ letter-spacing:2px;
+ text-align:center;
+}
+
+/* SOCIAL BROADCAST GRAPHICS */
+
+.socials{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+ gap:0;
+ overflow:hidden;
+ position:relative;
+}
+
+.social{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ padding:12px 20px;
+ border-right:1px solid #ffffff30;
+ white-space:nowrap;
+
+ opacity:0;
+ transform:translateY(20px);
+ filter:blur(3px);
+
+ animation:socialBroadcast 12s ease-in-out infinite;
+}
+
+.social:last-child{
+ border-right:none;
+}
+
+/* SOCIAL ENTRY AND EXIT */
+
+@keyframes socialBroadcast{
+
+ 0%{
+  opacity:0;
+  transform:translateY(20px);
+  filter:blur(3px);
+ }
+
+ 8%{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+ }
+
+ 65%{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+ }
+
+ 76%{
+  opacity:0;
+  transform:translateY(-20px);
+  filter:blur(3px);
+ }
+
+ 100%{
+  opacity:0;
+  transform:translateY(-20px);
+  filter:blur(3px);
+ }
+}
+
+/* SOCIAL ACCENTS */
+
+.social:before{
+ content:"";
+ position:absolute;
+ bottom:0;
+ left:15px;
+ right:15px;
+ height:3px;
+ transform:scaleX(0);
+ transform-origin:left;
+ animation:accentBroadcast 12s ease-in-out infinite;
+}
+
+.tiktok:before{
+ background:#25f4ee;
+}
+
+.youtube:before{
+ background:#ff3030;
+}
+
+.whatsapp:before{
+ background:#25d366;
+}
+
+@keyframes accentBroadcast{
+
+ 0%,5%{
+  transform:scaleX(0);
+ }
+
+ 15%,65%{
+  transform:scaleX(1);
+ }
+
+ 76%,100%{
+  transform:scaleX(0);
+ }
+}
+
+/* SOCIAL ICONS */
+
+.social-icon{
+ width:35px;
+ height:35px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ font-weight:900;
+ flex-shrink:0;
+}
+
+.tiktok .social-icon{
+ color:#25f4ee;
+ text-shadow:2px 1px 0 #fe2c55;
+}
+
+.youtube .social-icon{
+ color:#ff3030;
+}
+
+.whatsapp .social-icon{
+ color:#25d366;
+}
+
+/* SOCIAL TEXT */
+
+.social-details{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+
+.social-name{
+ font-size:clamp(9px,1.3vw,13px);
+ font-weight:bold;
+ letter-spacing:2px;
+ color:#aab4c2;
+}
+
+.social-handle{
+ font-size:clamp(11px,1.7vw,18px);
+ font-weight:bold;
+ color:white;
+}
+
+/* GOLD LIGHT SWEEP */
+
+.socials:after{
+ content:"";
+ position:absolute;
+ width:75px;
+ height:3px;
+ background:linear-gradient(
+  90deg,
+  transparent,
+  #ffbd35,
+  transparent
+ );
+ opacity:0;
+ animation:goldSweep 3.5s ease-in-out 2s infinite;
+ pointer-events:none;
+}
+
+@keyframes goldSweep{
+ 0%{
+  opacity:0;
+  transform:translateX(-100px);
+ }
+ 20%{
+  opacity:1;
+ }
+ 80%{
+  opacity:1;
+ }
+ 100%{
+  opacity:0;
+  transform:translateX(500px);
+ }
+}
+
+/* ROTATING BROADCAST MESSAGES */
+
+.ticker{
+ background:#ffbd35;
+ color:#090b10;
+ padding:16px 10px;
+ font-weight:900;
+ font-size:clamp(12px,2vw,20px);
+ letter-spacing:1.3px;
+ overflow:hidden;
+ white-space:nowrap;
+ text-align:center;
+ position:relative;
+}
+
+.ticker span{
+ display:block;
+ opacity:0;
+ transform:translateY(15px);
+ filter:blur(3px);
+}
+
+.ticker span.show{
+ animation:tickerBroadcast 7s ease-in-out forwards;
+}
+
+@keyframes tickerBroadcast{
+
+ 0%{
+  opacity:0;
+  transform:translateY(15px);
+  filter:blur(3px);
+ }
+
+ 10%{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+ }
+
+ 78%{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+ }
+
+ 100%{
+  opacity:0;
+  transform:translateY(-15px);
+  filter:blur(3px);
+ }
+}
+
+/* SMALL SCREEN ADJUSTMENTS */
+
+@media(max-width:600px){
+
+ .screen{
+  padding:4vh 4vw;
+ }
+
+ .top{
+  gap:7px;
+  padding-bottom:15px;
+ }
+
+ .brand{
+  font-size:clamp(15px,5vw,25px);
+  letter-spacing:1px;
+ }
+
+ .live{
+  padding:8px 9px;
+  font-size:10px;
+  letter-spacing:1px;
+ }
+
+ .clock{
+  font-size:13px;
+ }
+
+ .clock small{
+  font-size:9px;
+ }
+
+ .center{
+  padding:20px 0;
+ }
+
+ .center h1{
+  font-size:clamp(40px,11vw,65px);
+  letter-spacing:1px;
+  margin:22px 0;
+ }
+
+ .channel{
+  font-size:10px;
+  letter-spacing:3px;
+ }
+
+ .subtitle{
+  font-size:10px;
+  letter-spacing:1px;
+ }
+
+ .status{
+  margin-top:25px;
+  padding:10px 13px;
+  font-size:10px;
+  gap:8px;
+ }
+
+ .dot{
+  width:8px;
+  height:8px;
+ }
+
+ .bottom{
+  padding-top:18px;
+ }
+
+ .info{
+  gap:18px;
+  margin-bottom:18px;
+ }
+
+ .info strong{
+  font-size:11px;
+ }
+
+ .social{
+  padding:8px 7px;
+  gap:5px;
+ }
+
+ .social-icon{
+  width:18px;
+  height:22px;
+  font-size:18px;
+ }
+
+ .social-name{
+  font-size:7px;
+  letter-spacing:1px;
+ }
+
+ .social-handle{
+  font-size:9px;
+ }
+
+ .ticker{
+  padding:10px 7px;
+  font-size:9px;
+  letter-spacing:.8px;
+ }
+
+ .socials:after{
+  display:none;
+ }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+
+ .social,
+ .social:before{
+  animation:none;
+  opacity:1;
+  transform:none;
+  filter:none;
+ }
+
+ .ticker span.show{
+  animation:none;
+  opacity:1;
+  transform:none;
+  filter:none;
+ }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+ <!-- HEADER -->
+
+ <header class="top">
+
+  <div class="brand">
+   RK <span>254 KE</span>
+  </div>
+
+  <div class="live offline" id="liveBadge">
+   ● OFFLINE
+  </div>
+
+  <div class="clock">
+   <div id="time">00:00:00</div>
+   <small id="date">KENYA | EAT</small>
+  </div>
+
+ </header>
+
+
+ <!-- MAIN BROADCAST -->
+
+ <main class="center">
+
+  <div class="channel">
+   KENYA'S DIGITAL BROADCAST
+  </div>
+
+  <h1>
+   RK <span>254 KE</span>
+  </h1>
+
+  <div class="subtitle">
+   GAMING • ENTERTAINMENT • COMMUNITY
+  </div>
+
+  <div class="status offline" id="broadcastStatus">
+
+   <span class="dot"></span>
+
+   <span id="statusText">
+    BROADCAST OFFLINE
+   </span>
+
+  </div>
+
+ </main>
+
+
+ <!-- FOOTER -->
+
+ <footer class="bottom">
+
+  <div class="info">
+
+   <strong>
+    RK 254 KE OFFICIAL BROADCAST
+   </strong>
+
+   <div class="socials">
+
+    <!-- TIKTOK -->
+
+    <div class="social tiktok">
+
+     <span class="social-icon">♪</span>
+
+     <div class="social-details">
+
+      <span class="social-name">
+       TIKTOK
+      </span>
+
+      <span class="social-handle">
+       @rk254ke
+      </span>
+
+     </div>
+
+    </div>
+
+
+    <!-- YOUTUBE -->
+
+    <div class="social youtube">
+
+     <span class="social-icon">▶</span>
+
+     <div class="social-details">
+
+      <span class="social-name">
+       YOUTUBE
+      </span>
+
+      <span class="social-handle">
+       @rk254ke
+      </span>
+
+     </div>
+
+    </div>
+
+
+    <!-- WHATSAPP -->
+
+    <div class="social whatsapp">
+
+     <span class="social-icon">●</span>
+
+     <div class="social-details">
+
+      <span class="social-name">
+       WHATSAPP
+      </span>
+
+      <span class="social-handle">
+       +254 20 2028080
+      </span>
+
+     </div>
+
+    </div>
+
+   </div>
+
+  </div>
+
+
+  <!-- ROTATING BROADCAST MESSAGES -->
+
+  <div class="ticker">
+
+   <span id="tickerMessage">
+    RK 254 KE | YOUR ULTIMATE GAMING HUB
+   </span>
+
+  </div>
+
+ </footer>
+
+</div>
+
+
+<!-- KENYA TIME AND AUTOMATIC BROADCAST SCHEDULE -->
+
+<script>
+
+function updateBroadcast(){
+
+ const now = new Date();
+
+ const parts = new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Africa/Nairobi",
+  weekday:"long",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hourCycle:"h23"
+ }).formatToParts(now);
+
+ const get = type =>
+  parts.find(p => p.type === type).value;
+
+ const day = get("weekday");
+ const hour = Number(get("hour"));
+ const minute = Number(get("minute"));
+
+ const currentMinutes = hour * 60 + minute;
+
+ let isLive = false;
+
+
+ // MONDAY TO FRIDAY AND SUNDAY
+ // 8 PM TO MIDNIGHT
+
+ if(
+  ["Monday","Tuesday","Wednesday",
+   "Thursday","Friday","Sunday"].includes(day)
+ ){
+
+  if(currentMinutes >= 1200){
+   isLive = true;
+  }
+
+ }
+
+
+ // SATURDAY
+ // 10 AM TO 3 PM
+ // 8 PM TO MIDNIGHT
+
+ if(day === "Saturday"){
+
+  if(
+   (currentMinutes >= 600 && currentMinutes < 900) ||
+   currentMinutes >= 1200
+  ){
+
+   isLive = true;
+
+  }
+
+ }
+
+
+ // UPDATE STATUS
+
+ const badge =
+  document.getElementById("liveBadge");
+
+ const status =
+  document.getElementById("broadcastStatus");
+
+ const statusText =
+  document.getElementById("statusText");
+
+
+ if(isLive){
+
+  badge.textContent = "● LIVE";
+  badge.classList.remove("offline");
+
+  status.classList.remove("offline");
+  status.classList.add("online");
+
+  statusText.textContent =
+   "BROADCASTING LIVE";
+
+ }else{
+
+  badge.textContent = "● OFFLINE";
+  badge.classList.add("offline");
+
+  status.classList.remove("online");
+  status.classList.add("offline");
+
+  statusText.textContent =
+   "BROADCAST OFFLINE";
+
+ }
+
+
+ // KENYA CLOCK
+
+ document.getElementById("time").textContent =
+  `${get("hour")}:${get("minute")}:${get("second")}`;
+
+
+ document.getElementById("date").textContent =
+
+  new Intl.DateTimeFormat("en-GB",{
+   timeZone:"Africa/Nairobi",
+   weekday:"short",
+   day:"2-digit",
+   month:"short",
+   year:"numeric"
+  }).format(now) + " | EAT";
+
+}
+
+
+// ROTATING BROADCAST MESSAGES
+
+const messages = [
+
+ "RK 254 KE | YOUR ULTIMATE GAMING HUB",
+
+ "GAME NAME: EURO TRUCK SIMULATOR 2",
+
+ "CUSTOM TRUCK MODS AND SAVE EDITS",
+
+ "TRUCKERSMP UPDATES AND GAMING NEWS",
+
+ "GAMING GUIDES AND COMMUNITY CONTENT",
+
+ "DOWNLOAD THE RK 254 KE APP | LINK IN MY BIO",
+
+ "BUILT FOR THE GLOBAL GAMING COMMUNITY"
+
+];
+
+let messageIndex = 0;
+
+const tickerMessage =
+ document.getElementById("tickerMessage");
+
+function rotateMessages(){
+
+ // Remove previous animation
+
+ tickerMessage.classList.remove("show");
+
+ // Allow previous animation to reset
+
+ setTimeout(()=>{
+
+  // Update message
+
+  tickerMessage.textContent =
+   messages[messageIndex];
+
+  // Fade in and display message
+
+  tickerMessage.classList.add("show");
+
+  // Move to next message
+
+  messageIndex =
+   (messageIndex + 1) % messages.length;
+
+ },100);
+
+}
+
+// START MESSAGE ROTATION
+
+rotateMessages();
+
+// Each message gets a 7-second cycle
+
+setInterval(rotateMessages,7000);
+
+
+// START BROADCAST CLOCK AND STATUS
+
+updateBroadcast();
+
+setInterval(updateBroadcast,1000);
+
+</script>
+
+</body>
+</html>
